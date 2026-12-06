@@ -1,0 +1,101 @@
+{
+  "updatedAt": "2026-12-06T13:55:00Z",
+  "updatedKst": "12/06 22:55 KST",
+  "source": "seed_20261115",
+  "complexes": {
+    "hongje": {
+      "name": "홍제역해링턴플레이스",
+      "shortName": "홍제해링턴",
+      "region": "서울 서대문구",
+      "lawdCd": "11410",
+      "umdNm": "홍제동",
+      "matchKeywords": ["홍제역해링턴플레이스", "해링턴플레이스"],
+      "maxFloor": 20,
+      "tradeApi": "apt_trade",
+      "rentApi": "apt_rent",
+      "askingRangeMan": [138000, 155000],
+      "tradeCount3_6_12": [0, 3, 9],
+      "trades": [
+        { "date": "2026-07-30", "priceMan": 131000, "area": 59.99, "floor": 3, "dealType": "중개거래" },
+        { "date": "2026-07-25", "priceMan": 142500, "area": 59.99, "floor": 3, "dealType": "중개거래" }
+      ],
+      "rents": []
+    },
+    "choan": {
+      "name": "초안아파트",
+      "shortName": "초안",
+      "region": "서울 노원구",
+      "lawdCd": "11350",
+      "umdNm": "월계동",
+      "matchKeywords": ["초안"],
+      "maxFloor": 15,
+      "tradeApi": "apt_trade",
+      "rentApi": "apt_rent",
+      "askingRangeByArea": {
+        "59": [45000, 50000],
+        "39": [29000, 35000]
+      },
+      "tradeCount3_6_12": [4, 8, 12],
+      "trades": [
+        { "date": "2026-10-22", "priceMan": 39500, "area": 59.85, "floor": 1, "dealType": "중개거래" },
+        { "date": "2026-10-09", "priceMan": 31000, "area": 39.60, "floor": 6, "dealType": "중개거래" },
+        { "date": "2026-09-22", "priceMan": 28600, "area": 39.60, "floor": 2, "dealType": "중개거래" }
+      ],
+      "rents": [
+        { "date": "2026-07-25", "depositMan": 23086, "monthlyMan": 0, "area": 59.69, "floor": 1 }
+      ]
+    },
+    "seunggi": {
+      "name": "승기마을아파트",
+      "shortName": "승기마을",
+      "region": "인천 연수구",
+      "lawdCd": "28185",
+      "umdNm": "연수동",
+      "matchKeywords": ["승기", "연수시영1", "시영1"],
+      "maxFloor": 15,
+      "tradeApi": "apt_trade",
+      "rentApi": "apt_rent",
+      "kbPriceMan": 11250,
+      "tradeCount3_6_12": [9, 32, 67],
+      "trades": [
+        { "date": "2026-10-07", "priceMan": 11800, "area": 26.82, "floor": 15, "dealType": "중개거래" },
+        { "date": "2026-10-06", "priceMan": 12350, "area": 26.82, "floor": 3, "dealType": "중개거래" }
+      ],
+      "rents": []
+    },
+    "gumi": {
+      "name": "구미해모로리버시티",
+      "shortName": "구미해모로",
+      "region": "경북 구미시",
+      "lawdCd": "47190",
+      "umdNm": "공단동",
+      "matchKeywords": ["해모로리버시티", "해모로"],
+      "maxFloor": 25,
+      "tradeApi": "apt_trade",
+      "rentApi": "apt_rent",
+      "askingRangeMan": [35000, 41000],
+      "tradeCount3_6_12": [1, 3, 7],
+      "trades": [
+        { "date": "2026-07-01", "priceMan": 33000, "area": 84.60, "floor": 10, "dealType": "직거래" }
+      ],
+      "rents": []
+    },
+    "chungju": {
+      "name": "한화포레나 충주호암",
+      "shortName": "충주포레나",
+      "region": "충북 충주시",
+      "lawdCd": "43130",
+      "umdNm": "호암동",
+      "matchKeywords": ["포레나", "충주호암", "용산주공"],
+      "maxFloor": 28,
+      "tradeApi": "silv_trade",
+      "rentApi": null,
+      "askingRangeMan": [36188, 38320],
+      "tradeCount3_6_12": [3, 7, 7],
+      "trades": [
+        { "date": "2026-08-15", "priceMan": 36228, "area": 59.94, "floor": 21, "dealType": "중개거래" }
+      ],
+      "rents": []
+    }
+  }
+}
