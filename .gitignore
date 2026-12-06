@@ -1,0 +1,5 @@
+PRIVATE_PHONE_SETUP.txt
+*.secret*
+*.tmp
+.DS_Store
+Thumbs.db
