@@ -474,6 +474,7 @@ a { color: var(--accent); }
   padding: 3px;
   border-radius: 10px;
   border: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .pill-btn-mini {
@@ -485,6 +486,7 @@ a { color: var(--accent); }
   padding: 5px 9px;
   border-radius: 7px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .pill-btn-mini.active {
@@ -826,6 +828,7 @@ a { color: var(--accent); }
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .muted-small { font-size: 0.74rem; font-weight: 500; color: var(--text-3); }
