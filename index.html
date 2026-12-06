@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>내 집 실거래 레이더 · Real Estate Radar</title>
+  <meta name="theme-color" content="#0d1016" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="부동산레이더" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Security Lock / Onboarding Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-brand">
+        <div class="brand-icon lock-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 12L18.5 5.5" stroke="#3182F6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.5" fill="#3182F6"/>
+            <circle cx="18.5" cy="5.5" r="2.2" fill="#F04452"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="lock-title" id="lockTitle">내 집 실거래 레이더</h1>
+          <p class="lock-sub" id="lockSubtitle">개인 자산 정보는 기기 내 암호화 저장됩니다</p>
+        </div>
+      </div>
+
+      <!-- Mode A: PIN Pad (Setup token or Existing Vault) -->
+      <div id="pinPadView">
+        <div class="pin-status-pill" id="pinStatusPill">PIN 8자리를 입력하세요</div>
+
+        <div class="pin-dots" id="pinDots" aria-label="PIN 입력 상태">
+          <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+          <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-error" id="pinError" role="alert"></div>
+
+        <div class="keypad-grid" id="pinKeypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-fn" data-key="clear">지우기</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-fn" data-key="back" aria-label="한 글자 지우기">⌫</button>
+        </div>
+
+        <div class="lock-footer-links">
+          <button type="button" class="text-btn" id="switchToImportBtn">다른 암호화 코드 불러오기</button>
+        </div>
+      </div>
+
+      <!-- Mode B: First-Time Onboarding (No vault & no #setup=) -->
+      <div id="onboardingView" hidden>
+        <div class="onboard-tabs">
+          <button type="button" class="mode-tab active" data-onboard="import">암호화 코드 불러오기</button>
+          <button type="button" class="mode-tab" data-onboard="fresh">새 포트폴리오 만들기</button>
+        </div>
+
+        <form id="importVaultForm" class="onboard-form">
+          <div class="form-field">
+            <label for="importCodeInput">설정 링크(#setup=...) 또는 암호화 코드</label>
+            <textarea id="importCodeInput" rows="3" placeholder="개인 PC에서 생성한 #setup= 링크 또는 암호화 코드를 붙여넣으세요" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="importPinInput">PIN 8자리 (숫자)</label>
+            <input type="password" id="importPinInput" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="8자리 숫자 입력" required />
+          </div>
+          <div class="pin-error" id="importError"></div>
+          <button type="submit" class="btn-primary full-btn">복호화 후 이 기기에 저장</button>
+          <button type="button" class="btn-secondary full-btn" id="backToPinPadBtn" hidden>기존 잠금 화면으로 돌아가기</button>
+        </form>
+
+        <form id="freshVaultForm" class="onboard-form" hidden>
+          <div class="form-field">
+            <label for="freshPinInput">새 PIN 8자리 (숫자)</label>
+            <input type="password" id="freshPinInput" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="예: 생년월일 8자리" required />
+          </div>
+          <div class="form-field">
+            <label for="freshPinConfirmInput">PIN 8자리 확인</label>
+            <input type="password" id="freshPinConfirmInput" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="동일하게 8자리 입력" required />
+          </div>
+          <div class="pin-error" id="freshError"></div>
+          <button type="submit" class="btn-primary full-btn">빈 포트폴리오로 시작</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Unlocked App Shell -->
+  <div class="app-shell" id="appShell" hidden>
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 12L18.5 5.5" stroke="#3182F6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.5" fill="#3182F6"/>
+            <circle cx="18.5" cy="5.5" r="2.2" fill="#F04452"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">내 집 실거래 레이더</h1>
+          <p class="brand-sub" id="marketStatusText">국토부 실거래가 데이터 확인 중...</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-pill" id="syncStatusBadge" title="실거래가 동기화 상태">
+          <span class="live-dot"></span>
+          <span id="syncStatusText">동기화 중</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="lockAppBtn" title="PIN 잠금" aria-label="앱 잠그기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="설정 · 기기 동기화 · API 안내" aria-label="설정 열기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="다크/라이트 테마 전환" aria-label="테마 전환">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4-Card Summary Strip -->
+    <section class="summary-strip" aria-label="포트폴리오 권역 요약">
+      <div class="strip-card" id="stripSeoul">
+        <div class="strip-head">
+          <span class="region-tag seoul">서울 핵심</span>
+          <span class="strip-count" id="stripSeoulCount">0건</span>
+          <span class="coin-chg flat" id="stripSeoulChg">0.0%</span>
+        </div>
+        <div class="strip-price" id="stripSeoulVal">--</div>
+        <div class="strip-meta">
+          <span id="stripSeoulEquity">순지분 --</span>
+        </div>
+      </div>
+
+      <div class="strip-card" id="stripLocal">
+        <div class="strip-head">
+          <span class="region-tag local">인천 · 지방</span>
+          <span class="strip-count" id="stripLocalCount">0건</span>
+          <span class="coin-chg flat" id="stripLocalChg">0.0%</span>
+        </div>
+        <div class="strip-price" id="stripLocalVal">--</div>
+        <div class="strip-meta">
+          <span id="stripLocalEquity">순지분 --</span>
+        </div>
+      </div>
+
+      <div class="strip-card" id="stripPre">
+        <div class="strip-head">
+          <span class="region-tag pre">분양권 · 입주권</span>
+          <span class="strip-count" id="stripPreCount">0건</span>
+          <span class="coin-chg flat" id="stripPreChg">0.0%</span>
+        </div>
+        <div class="strip-price" id="stripPreVal">--</div>
+        <div class="strip-meta">
+          <span id="stripPreEquity">순지분 --</span>
+        </div>
+      </div>
+
+      <div class="strip-card" id="stripRecent">
+        <div class="strip-head">
+          <span class="region-tag molit">실거래 추적</span>
+          <span class="strip-count" id="stripRecentCount">0건</span>
+          <span class="coin-chg flat" id="stripRecentBadge">대기</span>
+        </div>
+        <div class="strip-price" id="stripRecentDate">--</div>
+        <div class="strip-meta">
+          <span id="stripRecentComplex">최신 실거래 --</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="main-grid">
+      <!-- Left Column: Hero Summary + Controls/Simulator + Trend Chart -->
+      <div class="left-col">
+        <!-- Hero Portfolio Card -->
+        <section class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="hero-kicker-row">
+                <span class="hero-kicker" id="heroKicker">보유 부동산 추정 시세</span>
+                <span class="sim-banner-pill" id="simModePill" hidden>시뮬레이션 중</span>
+              </div>
+              <div class="hero-total" id="heroTotalValue">--</div>
+              <div class="hero-close-ref" id="heroBaselineRef">11.15 기준가 대비 --</div>
+            </div>
+            <div class="scenario-pills" id="scenarioSelector" role="group" aria-label="평가 시나리오">
+              <button type="button" class="pill-btn-mini" data-scenario="conservative">보수</button>
+              <button type="button" class="pill-btn-mini active" data-scenario="realistic">현실</button>
+              <button type="button" class="pill-btn-mini" data-scenario="optimistic">낙관</button>
+            </div>
+          </div>
+
+          <div class="hero-pnl-grid">
+            <div class="pnl-box">
+              <span class="pnl-label" id="heroEquityLabel">세전 부동산 순지분</span>
+              <strong class="pnl-value" id="heroNetEquity">--</strong>
+            </div>
+            <div class="pnl-box">
+              <span class="pnl-label">취득·분양가 대비 평가차익</span>
+              <strong class="pnl-value" id="heroCostGain">--</strong>
+            </div>
+          </div>
+
+          <!-- Debt & Deduction Breakdown -->
+          <div class="group-split">
+            <div class="split-row-3">
+              <div class="split-item">
+                <div class="split-head"><span class="dot-deposit"></span><span>임대보증금</span></div>
+                <strong id="deductDeposit">--</strong>
+              </div>
+              <div class="split-item">
+                <div class="split-head"><span class="dot-loan"></span><span>주택대출</span></div>
+                <strong id="deductLoan">--</strong>
+              </div>
+              <div class="split-item">
+                <div class="split-head"><span class="dot-unpaid"></span><span>미납잔금</span></div>
+                <strong id="deductUnpaid">--</strong>
+              </div>
+            </div>
+            <div class="split-broker-row">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="deductBrokerageChk" />
+                <span>등기 주택 중개보수 상한 차감</span>
+              </label>
+              <strong id="deductBrokerageVal">--</strong>
+            </div>
+          </div>
+
+          <!-- Total Net Worth Drawer (Including Financial & Physical Assets) -->
+          <details class="cash-details" id="netWorthDetails">
+            <summary class="cash-summary">
+              <span>통합 순자산 보기 (금융·실물·리스 반영)</span>
+              <strong id="totalNetWorthText">--</strong>
+            </summary>
+            <div class="cash-grid-2">
+              <div class="cash-field">
+                <label for="otherAssetsInput">부동산 외 금융·실물·중고 (원)</label>
+                <input type="number" id="otherAssetsInput" step="10000" />
+              </div>
+              <div class="cash-field">
+                <label for="carLeaseInput">차량 금융리스 잔액 (원)</label>
+                <input type="number" id="carLeaseInput" step="10000" />
+              </div>
+            </div>
+            <div class="car-toggle-row">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="includeCarValueChk" />
+                <span>차량 비교 처분가 반영</span>
+              </label>
+              <input type="number" id="carValueInput" class="inline-mini-input" step="100000" />
+            </div>
+          </details>
+        </section>
+
+        <!-- Mode & Valuation Controls + What-If Simulator -->
+        <section class="card controls-card">
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-appmode="live" role="tab">실거래 추적</button>
+            <button type="button" class="mode-tab" data-appmode="sim" role="tab">시세 시뮬레이터</button>
+          </div>
+
+          <!-- Live Valuation Settings -->
+          <div id="liveControlsPanel" class="controls-body">
+            <div class="control-row">
+              <div class="control-label-wrap">
+                <span class="control-label">내 집 층수 보정 강도</span>
+                <span class="control-hint" id="floorStrengthHint">저층(-5.5% ~ -1.5%) · 중층(0%) · 고층(+1.8%) 자동 환산</span>
+              </div>
+              <div class="pill-group" id="floorStrengthSelector">
+                <button type="button" class="pill-btn active" data-strength="standard">표준 보정</button>
+                <button type="button" class="pill-btn" data-strength="conservative">보수적 저층</button>
+                <button type="button" class="pill-btn" data-strength="none">보정 없음</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label-wrap">
+                <span class="control-label">시세 산출 기준</span>
+                <span class="control-hint" id="estimateModeHint">신규 실거래 유입 시 층수 환산가로 자동 갱신됩니다</span>
+              </div>
+              <div class="pill-group-2" id="estimateModeSelector">
+                <button type="button" class="pill-btn active" data-estmode="auto">실거래 자동 추정</button>
+                <button type="button" class="pill-btn" data-estmode="fixed">11.15 기준가 고정</button>
+              </div>
+            </div>
+
+            <div class="toggle-strip">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="excludeDirectChk" />
+                <span>특수거래(직거래) 시세 산출에서 제외</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- What-If Market Simulator -->
+          <div id="simControlsPanel" class="controls-body" hidden>
+            <div class="sim-header-row">
+              <span class="control-hint">집값 변동 시 보증금·대출 레버리지로 인한 순지분 변화</span>
+              <button type="button" class="mini-action-btn" id="simResetBtn">0% 초기화</button>
+            </div>
+
+            <div class="sim-slider-block">
+              <div class="sim-slider-head">
+                <span class="region-tag seoul">서울 권역</span>
+                <span class="sim-val-preview" id="simSeoulPreview">--</span>
+                <span class="sim-pct" id="simPctSeoul">0.0%</span>
+              </div>
+              <input type="range" id="simRangeSeoul" min="-25" max="35" step="0.5" value="0" class="styled-range" />
+              <div class="quick-pcts" data-simtarget="seoul">
+                <button type="button" data-pct="-10">-10%</button>
+                <button type="button" data-pct="-5">-5%</button>
+                <button type="button" data-pct="0">기준</button>
+                <button type="button" data-pct="5">+5%</button>
+                <button type="button" data-pct="10">+10%</button>
+                <button type="button" data-pct="20">+20%</button>
+              </div>
+            </div>
+
+            <div class="sim-slider-block">
+              <div class="sim-slider-head">
+                <span class="region-tag local">인천 · 지방 · 분양권</span>
+                <span class="sim-val-preview" id="simLocalPreview">--</span>
+                <span class="sim-pct" id="simPctLocal">0.0%</span>
+              </div>
+              <input type="range" id="simRangeLocal" min="-25" max="35" step="0.5" value="0" class="styled-range gold-range" />
+              <div class="quick-pcts" data-simtarget="local">
+                <button type="button" data-pct="-10">-10%</button>
+                <button type="button" data-pct="-5">-5%</button>
+                <button type="button" data-pct="0">기준</button>
+                <button type="button" data-pct="5">+5%</button>
+                <button type="button" data-pct="10">+10%</button>
+                <button type="button" data-pct="20">+20%</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SVG Transaction Trend Chart -->
+        <section class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 class="section-title">실거래 추이 <span class="muted-small" id="chartAreaNote">(동일 평형)</span></h2>
+            </div>
+            <select id="chartHoldingSelect" class="sort-select" aria-label="차트 대상 물건 선택"></select>
+          </div>
+          <div class="chart-canvas-wrap" id="chartContainer">
+            <div class="chart-loading">실거래 데이터 불러오는 중...</div>
+          </div>
+          <div class="chart-footer" id="chartFooter">
+            <span>점: 실거래 (저층/중층/고층) · 점선: 내 집 층수 추정가</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Property Holdings List -->
+      <div class="right-col">
+        <section class="card holdings-card">
+          <div class="holdings-toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-title">보유 부동산 <span class="count-badge" id="holdingCountBadge">0</span></h2>
+              <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+                <option value="default">기본 등록순</option>
+                <option value="equity_desc">순지분 큰 순</option>
+                <option value="price_desc">추정 시세 큰 순</option>
+                <option value="delta_desc">기준 대비 상승순</option>
+                <option value="recent_desc">최근 거래순</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="add-btn" id="openAddModalBtn">+ 물건 추가</button>
+            </div>
+          </div>
+
+          <div class="tip-strip">
+            <span>물건을 누르면 <strong>최근 실거래 내역 · 층수 보정 계산 · 대출/보증금 수정 · 네이버/호갱노노 바로가기</strong>가 열립니다.</span>
+          </div>
+
+          <div id="holdingsList" class="holdings-list">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <div class="holdings-footer">
+            <p class="disclaimer">
+              * 실거래가는 국토교통부 실거래가 공개시스템 기준이며, 같은 단지·유사 면적 거래를 층수 보정 계수(저·중·고층)로 환산해 추정합니다.<br />
+              * 소유자·동호수·보증금·대출잔액 등 개인 정보는 서버에 저장되지 않고 현재 기기 브라우저에만 암호화 보관됩니다.
+            </p>
+            <div class="footer-actions">
+              <button type="button" class="text-btn" id="refreshMarketBtn">최신 실거래 다시 불러오기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Property Modal -->
+  <div class="modal-backdrop" id="addModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-head">
+        <h3 id="addModalTitle">새 부동산 물건 추가</h3>
+        <button type="button" class="icon-btn" id="closeAddModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <form id="addHoldingForm" class="modal-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="newComplexSelect">추적 단지 연결</label>
+            <select id="newComplexSelect">
+              <option value="custom">직접 입력 (수동 관리)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="newStatus">자산 구분</label>
+            <select id="newStatus">
+              <option value="등기완료">등기완료</option>
+              <option value="조합원 분양권">조합원 분양권</option>
+              <option value="등록임대">등록임대</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="newName">단지명</label>
+            <input type="text" id="newName" placeholder="예: OO아파트" required />
+          </div>
+          <div class="form-field">
+            <label for="newUnitLabel">동 · 호수</label>
+            <input type="text" id="newUnitLabel" placeholder="예: 000동 000호" required />
+          </div>
+          <div class="form-field">
+            <label for="newRegion">지역 (시/구)</label>
+            <input type="text" id="newRegion" placeholder="예: 서울 강남구" required />
+          </div>
+          <div class="form-field">
+            <label for="newArea">전용면적 (㎡)</label>
+            <input type="number" id="newArea" step="0.01" placeholder="59.99" required />
+          </div>
+          <div class="form-field">
+            <label for="newFloor">내 집 층수</label>
+            <input type="number" id="newFloor" step="1" placeholder="10" required />
+          </div>
+          <div class="form-field">
+            <label for="newMaxFloor">단지 최고층</label>
+            <input type="number" id="newMaxFloor" step="1" value="20" required />
+          </div>
+          <div class="form-field">
+            <label for="newPurchase">취득·분양가 (원)</label>
+            <input type="number" id="newPurchase" step="10000" value="0" />
+          </div>
+          <div class="form-field">
+            <label for="newBaseline">기준 시세 (원)</label>
+            <input type="number" id="newBaseline" step="100000" placeholder="500000000" required />
+          </div>
+          <div class="form-field">
+            <label for="newDeposit">임대보증금 (원)</label>
+            <input type="number" id="newDeposit" step="10000" value="0" />
+          </div>
+          <div class="form-field">
+            <label for="newLoan">대출잔액 (원)</label>
+            <input type="number" id="newLoan" step="10000" value="0" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelAddModalBtn">취소</button>
+          <button type="submit" class="btn-primary">암호화 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings / Device Sync / API Guide Modal -->
+  <div class="modal-backdrop" id="settingsModalBackdrop" hidden>
+    <div class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-head">
+        <h3 id="settingsModalTitle">보안 · 기기 동기화 · API 설정</h3>
+        <button type="button" class="icon-btn" id="closeSettingsModalBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="settings-stack">
+        <!-- Phone-to-Phone Sync -->
+        <section class="settings-section">
+          <h4>1. 다른 폰으로 내 데이터 동기화 (암호화 링크)</h4>
+          <p class="settings-desc">개인 데이터는 현재 PIN으로 암호화되어 URL 해시(#setup=)로 만들어집니다. 수정한 내역이 있다면 아래 링크를 복사해 다른 폰에서 여세요.</p>
+          <div class="settings-btn-row">
+            <button type="button" class="btn-primary" id="copySyncUrlBtn">암호화 설정 링크 복사</button>
+            <button type="button" class="btn-secondary" id="copyVaultCodeBtn">암호화 코드만 복사</button>
+            <button type="button" class="btn-secondary" id="downloadBackupBtn">백업 .txt 저장</button>
+          </div>
+        </section>
+
+        <!-- Change PIN -->
+        <section class="settings-section">
+          <h4>2. PIN 번호 변경 (숫자 8자리)</h4>
+          <form id="changePinForm" class="inline-form">
+            <input type="password" id="newPinInput" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="새 PIN 8자리" required />
+            <input type="password" id="confirmNewPinInput" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="새 PIN 확인" required />
+            <button type="submit" class="btn-secondary">PIN 변경</button>
+          </form>
+        </section>
+
+        <!-- MOLIT API Guide -->
+        <section class="settings-section">
+          <h4>3. 매일 아침 국토부 실거래가 자동 수집 설정 (1회만)</h4>
+          <ol class="api-guide-list">
+            <li><a href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털(data.go.kr)</a> 로그인 후 아래 3개 무료 오픈API <strong>활용신청</strong> (즉시 자동 승인):
+              <ul>
+                <li><code>국토교통부_아파트 매매 실거래가 자료</code></li>
+                <li><code>국토교통부_아파트 전월세 실거래가 자료</code></li>
+                <li><code>국토교통부_아파트 분양권전매 신고 실거래가 자료</code></li>
+              </ul>
+            </li>
+            <li>마이페이지에서 <strong>일반 인증키(Encoding 또는 Decoding)</strong> 복사</li>
+            <li>GitHub 저장소 <strong>Settings → Secrets and variables → Actions</strong>에서 Secret 이름 <code>DATA_GO_KR_API_KEY</code> 로 저장</li>
+          </ol>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="settings-section danger-zone">
+          <h4>4. 현재 기기 저장소 초기화</h4>
+          <p class="settings-desc">현재 브라우저의 암호화 볼트와 화면 설정만 삭제합니다. (다른 기기에는 영향 없음)</p>
+          <button type="button" class="danger-btn" id="wipeDeviceBtn">이 기기 데이터 초기화</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
