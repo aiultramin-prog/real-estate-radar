@@ -1,0 +1,23 @@
+{
+  "name": "내 집 실거래 레이더",
+  "short_name": "부동산레이더",
+  "description": "국토부 실거래가 기반 층수 반영 추정 시세 · 순자산 레이더 PWA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1016",
+  "theme_color": "#0d1016",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
