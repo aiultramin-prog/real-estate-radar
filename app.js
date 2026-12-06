@@ -1475,4 +1475,14 @@
   bindEvents();
   detectInitialLockMode();
   renderLockScreen();
+
+  window.addEventListener('hashchange', () => {
+    if ((location.hash || '').includes('#setup=')) {
+      state.sessionUnlocked = false;
+      state.portfolio = null;
+      state.activePin = null;
+      detectInitialLockMode();
+      renderLockScreen();
+    }
+  });
 })();
