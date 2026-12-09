@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-08T08:27:36Z",
-  "updatedKst": "12/08 17:27 KST",
+  "updatedAt": "2026-12-09T07:49:11Z",
+  "updatedKst": "12/09 16:49 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -1860,7 +1860,7 @@
       },
       "tradeCount3_6_12": [
         17,
-        45,
+        44,
         70
       ],
       "trades": [
@@ -3325,6 +3325,13 @@
           "monthlyMan": 0,
           "area": 50.67,
           "floor": 6
+        },
+        {
+          "date": "2026-12-07",
+          "depositMan": 9500,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 9
         },
         {
           "date": "2026-12-04",
