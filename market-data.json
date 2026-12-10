@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T07:49:11Z",
-  "updatedKst": "12/09 16:49 KST",
+  "updatedAt": "2026-12-10T11:27:22Z",
+  "updatedKst": "12/10 20:27 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -3320,6 +3320,20 @@
       ],
       "rents": [
         {
+          "date": "2026-12-08",
+          "depositMan": 17000,
+          "monthlyMan": 0,
+          "area": 50.67,
+          "floor": 15
+        },
+        {
+          "date": "2026-12-08",
+          "depositMan": 10000,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 5
+        },
+        {
           "date": "2026-12-07",
           "depositMan": 17500,
           "monthlyMan": 0,
@@ -3339,6 +3353,13 @@
           "monthlyMan": 50,
           "area": 26.82,
           "floor": 12
+        },
+        {
+          "date": "2026-12-04",
+          "depositMan": 500,
+          "monthlyMan": 55,
+          "area": 26.82,
+          "floor": 6
         },
         {
           "date": "2026-12-02",
@@ -3498,6 +3519,13 @@
           "date": "2026-10-22",
           "depositMan": 500,
           "monthlyMan": 50,
+          "area": 26.82,
+          "floor": 14
+        },
+        {
+          "date": "2026-10-22",
+          "depositMan": 500,
+          "monthlyMan": 42,
           "area": 26.82,
           "floor": 14
         },
