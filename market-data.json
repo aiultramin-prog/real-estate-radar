@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T02:37:07Z",
-  "updatedKst": "12/18 11:37 KST",
+  "updatedAt": "2026-12-19T02:28:23Z",
+  "updatedKst": "12/19 11:28 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -2787,7 +2787,7 @@
       "rentApi": "apt_rent",
       "kbPriceMan": 11250,
       "tradeCount3_6_12": [
-        14,
+        13,
         40,
         83
       ],
@@ -7686,7 +7686,7 @@
         38320
       ],
       "tradeCount3_6_12": [
-        30,
+        29,
         55,
         64
       ],
