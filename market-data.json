@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T02:28:23Z",
-  "updatedKst": "12/19 11:28 KST",
+  "updatedAt": "2026-12-20T02:09:22Z",
+  "updatedKst": "12/20 11:09 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -2787,7 +2787,7 @@
       "rentApi": "apt_rent",
       "kbPriceMan": 11250,
       "tradeCount3_6_12": [
-        13,
+        12,
         40,
         83
       ],
@@ -3376,6 +3376,13 @@
       ],
       "rents": [
         {
+          "date": "2026-12-16",
+          "depositMan": 9500,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 3
+        },
+        {
           "date": "2026-12-15",
           "depositMan": 9500,
           "monthlyMan": 0,
@@ -3395,6 +3402,13 @@
           "monthlyMan": 50,
           "area": 26.82,
           "floor": 7
+        },
+        {
+          "date": "2026-12-13",
+          "depositMan": 500,
+          "monthlyMan": 50,
+          "area": 26.82,
+          "floor": 11
         },
         {
           "date": "2026-12-11",
@@ -3493,6 +3507,13 @@
           "monthlyMan": 50,
           "area": 26.82,
           "floor": 13
+        },
+        {
+          "date": "2026-11-28",
+          "depositMan": 500,
+          "monthlyMan": 50,
+          "area": 26.82,
+          "floor": 12
         },
         {
           "date": "2026-11-24",
