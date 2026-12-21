@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20T02:09:22Z",
-  "updatedKst": "12/20 11:09 KST",
+  "updatedAt": "2026-12-21T02:28:33Z",
+  "updatedKst": "12/21 11:28 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -1881,7 +1881,7 @@
       },
       "tradeCount3_6_12": [
         18,
-        44,
+        43,
         71
       ],
       "trades": [
@@ -7707,7 +7707,7 @@
         38320
       ],
       "tradeCount3_6_12": [
-        29,
+        28,
         55,
         64
       ],
