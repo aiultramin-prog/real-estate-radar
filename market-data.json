@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T03:06:15Z",
-  "updatedKst": "12/28 12:06 KST",
+  "updatedAt": "2026-12-29T04:48:10Z",
+  "updatedKst": "12/29 13:48 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -21,11 +21,18 @@
         155000
       ],
       "tradeCount3_6_12": [
-        2,
-        9,
-        40
+        3,
+        10,
+        41
       ],
       "trades": [
+        {
+          "date": "2026-12-21",
+          "priceMan": 165000,
+          "area": 84.95,
+          "floor": 11,
+          "dealType": "중개거래"
+        },
         {
           "date": "2026-11-20",
           "priceMan": 170000,
@@ -314,6 +321,13 @@
           "monthlyMan": 0,
           "area": 59.99,
           "floor": 11
+        },
+        {
+          "date": "2026-12-24",
+          "depositMan": 63000,
+          "monthlyMan": 0,
+          "area": 59.99,
+          "floor": 6
         },
         {
           "date": "2026-12-19",
@@ -1901,7 +1915,7 @@
         ]
       },
       "tradeCount3_6_12": [
-        18,
+        17,
         43,
         72
       ],
@@ -2816,10 +2830,17 @@
       "kbPriceMan": 11250,
       "tradeCount3_6_12": [
         11,
-        40,
-        84
+        41,
+        85
       ],
       "trades": [
+        {
+          "date": "2026-12-18",
+          "priceMan": 9500,
+          "area": 26.82,
+          "floor": 13,
+          "dealType": "중개거래"
+        },
         {
           "date": "2026-12-12",
           "priceMan": 11000,
@@ -3411,6 +3432,13 @@
       ],
       "rents": [
         {
+          "date": "2026-12-25",
+          "depositMan": 9500,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 10
+        },
+        {
           "date": "2026-12-22",
           "depositMan": 16500,
           "monthlyMan": 0,
@@ -3493,6 +3521,13 @@
           "monthlyMan": 0,
           "area": 26.82,
           "floor": 4
+        },
+        {
+          "date": "2026-12-11",
+          "depositMan": 8000,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 1
         },
         {
           "date": "2026-12-09",
@@ -5649,8 +5684,8 @@
         41000
       ],
       "tradeCount3_6_12": [
+        3,
         4,
-        5,
         11
       ],
       "trades": [
@@ -7798,7 +7833,7 @@
         38320
       ],
       "tradeCount3_6_12": [
-        26,
+        22,
         52,
         64
       ],
