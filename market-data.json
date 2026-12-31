@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T03:39:20Z",
-  "updatedKst": "12/30 12:39 KST",
+  "updatedAt": "2026-12-31T03:48:12Z",
+  "updatedKst": "12/31 12:48 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -355,6 +355,13 @@
           "depositMan": 20000,
           "monthlyMan": 240,
           "area": 59.96,
+          "floor": 17
+        },
+        {
+          "date": "2026-12-05",
+          "depositMan": 68250,
+          "monthlyMan": 13,
+          "area": 84.95,
           "floor": 17
         },
         {
@@ -1922,11 +1929,18 @@
         ]
       },
       "tradeCount3_6_12": [
-        17,
-        43,
-        72
+        18,
+        44,
+        73
       ],
       "trades": [
+        {
+          "date": "2026-12-19",
+          "priceMan": 45000,
+          "area": 59.69,
+          "floor": 14,
+          "dealType": "중개거래"
+        },
         {
           "date": "2026-12-17",
           "priceMan": 27500,
@@ -3438,6 +3452,20 @@
         }
       ],
       "rents": [
+        {
+          "date": "2026-12-30",
+          "depositMan": 500,
+          "monthlyMan": 50,
+          "area": 26.82,
+          "floor": 4
+        },
+        {
+          "date": "2026-12-30",
+          "depositMan": 500,
+          "monthlyMan": 45,
+          "area": 26.82,
+          "floor": 13
+        },
         {
           "date": "2026-12-29",
           "depositMan": 10000,
@@ -7855,10 +7883,17 @@
       ],
       "tradeCount3_6_12": [
         19,
-        54,
-        66
+        55,
+        67
       ],
       "trades": [
+        {
+          "date": "2026-12-30",
+          "priceMan": 31035,
+          "area": 45.86,
+          "floor": 6,
+          "dealType": "직거래"
+        },
         {
           "date": "2026-12-26",
           "priceMan": 51717,
