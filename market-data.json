@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T03:55:25Z",
-  "updatedKst": "01/01 12:55 KST",
+  "updatedAt": "2027-01-02T03:37:05Z",
+  "updatedKst": "01/02 12:37 KST",
   "source": "molit_api",
   "complexes": {
     "hongje": {
@@ -315,6 +315,13 @@
         }
       ],
       "rents": [
+        {
+          "date": "2026-12-30",
+          "depositMan": 6933,
+          "monthlyMan": 9,
+          "area": 48.21,
+          "floor": 14
+        },
         {
           "date": "2026-12-28",
           "depositMan": 50000,
@@ -3496,6 +3503,13 @@
         },
         {
           "date": "2026-12-22",
+          "depositMan": 9500,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 5
+        },
+        {
+          "date": "2026-12-22",
           "depositMan": 500,
           "monthlyMan": 48,
           "area": 26.82,
@@ -3507,6 +3521,13 @@
           "monthlyMan": 0,
           "area": 50.67,
           "floor": 15
+        },
+        {
+          "date": "2026-12-21",
+          "depositMan": 7600,
+          "monthlyMan": 0,
+          "area": 26.82,
+          "floor": 1
         },
         {
           "date": "2026-12-19",
@@ -5818,6 +5839,20 @@
       ],
       "rents": [
         {
+          "date": "2026-12-25",
+          "depositMan": 25500,
+          "monthlyMan": 0,
+          "area": 84.6,
+          "floor": 19
+        },
+        {
+          "date": "2026-12-25",
+          "depositMan": 2000,
+          "monthlyMan": 130,
+          "area": 84.6,
+          "floor": 17
+        },
+        {
           "date": "2026-12-09",
           "depositMan": 2000,
           "monthlyMan": 110,
@@ -7882,9 +7917,9 @@
         38320
       ],
       "tradeCount3_6_12": [
-        19,
-        55,
-        67
+        21,
+        57,
+        69
       ],
       "trades": [
         {
@@ -7893,6 +7928,20 @@
           "area": 45.86,
           "floor": 6,
           "dealType": "직거래"
+        },
+        {
+          "date": "2026-12-29",
+          "priceMan": 52149,
+          "area": 84.92,
+          "floor": 11,
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026-12-28",
+          "priceMan": 35833,
+          "area": 59.94,
+          "floor": 10,
+          "dealType": "중개거래"
         },
         {
           "date": "2026-12-26",
